@@ -1,0 +1,72 @@
+import 'package:kliply/routes/app_routes.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:get/get.dart';
+import 'package:kliply/const/image_const.dart';
+import 'package:kliply/const/string_const.dart';
+
+class OnboardingController extends GetxController {
+  final RxInt currentIndex = 0.obs;
+
+  /// `1` when moving forward (next), `-1` when moving backward (previous).
+  final RxInt slideDirection = 1.obs;
+
+  final List<String> images = [
+    ImageConst.onBoarding1,
+    ImageConst.onBoarding2,
+    ImageConst.onBoarding3,
+  ];
+
+  final List<String> onboardingTitle = [
+    StringConst.onboardingTitle1,
+    StringConst.onboardingTitle2,
+    StringConst.onboardingTitle3,
+  ];
+
+  final List<String> onboardingSubTitle = [
+    StringConst.onboardingSubTitle1,
+    StringConst.onboardingSubTitle2,
+    StringConst.onboardingSubTitle3,
+  ];
+
+  bool get isLastPage => currentIndex.value == images.length - 1;
+
+  void goToPage(int index) {
+    if (index < 0 || index >= images.length || index == currentIndex.value) {
+      return;
+    }
+
+    slideDirection.value = index > currentIndex.value ? 1 : -1;
+    currentIndex.value = index;
+  }
+
+  void onHorizontalDragEnd(DragEndDetails details) {
+    final velocity = details.primaryVelocity;
+    if (velocity == null) return;
+
+    if (velocity < -200) {
+      // Swipe right-to-left -> next item
+      if (!isLastPage) {
+        goToPage(currentIndex.value + 1);
+      }
+    } else if (velocity > 200) {
+      // Swipe left-to-right -> previous item
+      if (currentIndex.value > 0) {
+        goToPage(currentIndex.value - 1);
+      }
+    }
+  }
+
+  // Called when the user taps Next.
+  void nextPage() {
+    if (isLastPage) {
+      getStarted();
+    } else {
+      goToPage(currentIndex.value + 1);
+    }
+  }
+
+  void getStarted() {
+    // Navigate to home screen.
+    Get.offAllNamed(AppRoutes.home);
+  }
+}

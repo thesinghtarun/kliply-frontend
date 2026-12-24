@@ -1,5 +1,6 @@
 import 'package:kliply/routes/app_routes.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:kliply/services/shared_pref_service.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:kliply/const/image_const.dart';
 import 'package:kliply/const/string_const.dart';
@@ -65,7 +66,13 @@ class OnboardingController extends GetxController {
     }
   }
 
-  void getStarted() {
+  Future<void> getStarted() async {
+    if (Get.isRegistered<SharedPrefService>()) {
+      await Get.find<SharedPrefService>().setBool(
+        PrefKeys.isOnboardingDone,
+        true,
+      );
+    }
     // Navigate to home screen.
     Get.offAllNamed(AppRoutes.home);
   }

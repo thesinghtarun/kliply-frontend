@@ -1,12 +1,12 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:material_ui/material_ui.dart';
-
+import 'package:kliply/const/app_color.dart';
+import 'package:kliply/const/app_style.dart';
 import 'package:kliply/controller/home_screen_controller.dart';
-import 'package:kliply/static/app_color.dart';
-import 'package:kliply/static/app_style.dart';
 import 'package:kliply/ui/tabs/home_tab.dart';
 import 'package:kliply/ui/tabs/projects_tab.dart';
-import 'package:kliply/ui/tabs/settings_tsb.dart';
+import 'package:kliply/ui/tabs/settings_tab.dart';
 import 'package:kliply/ui/tabs/studio_tab.dart';
 
 class HomeScreen extends GetView<HomeScreenController> {
@@ -15,32 +15,34 @@ class HomeScreen extends GetView<HomeScreenController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Obx(
-        () => Stack(
-          children: [
-            IndexedStack(
-              index: controller.selectedIndex.value,
-              children: const [
-                HomeTab(),
-                StudioTab(),
-                ProjectsTab(),
-                SettingsTab(),
-              ],
-            ),
-
-            Positioned(
-              left: 20,
-              right: 20,
-              bottom: 12,
-              child: SafeArea(
-                top: false,
-                child: _FloatingBottomNav(
-                  selectedIndex: controller.selectedIndex.value,
-                  onTap: controller.changeTabIndex,
+      body: SafeArea(
+        child: Obx(
+          () => Stack(
+            children: [
+              IndexedStack(
+                index: controller.selectedIndex.value,
+                
+                children: const [
+                  HomeTab(),
+                  StudioTab(),
+                  ProjectsTab(),
+                  SettingsTab(),
+                ],
+              ),
+              Positioned(
+                left: 20.w,
+                right: 20.w,
+                bottom: 12.h,
+                child: SafeArea(
+                  top: false,
+                  child: _FloatingBottomNav(
+                    selectedIndex: controller.selectedIndex.value,
+                    onTap: controller.changeTabIndex,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -53,7 +55,6 @@ class _FloatingBottomNav extends StatelessWidget {
 
   const _FloatingBottomNav({required this.selectedIndex, required this.onTap});
 
-  static const Color navColor = AppColor.navSurface;
   static const Color selectedColor = AppColor.navSelected;
 
   static const List<IconData> icons = [
@@ -68,17 +69,17 @@ class _FloatingBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 68,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      height: 68.h,
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 7.h),
       decoration: BoxDecoration(
-        color: navColor,
-        borderRadius: BorderRadius.circular(40),
-        border: Border.all(color: AppColor.ink.withAlpha(18), width: 1),
+        color: AppColor.softPurple,
+        borderRadius: BorderRadius.circular(40.r),
+        border: Border.all(color: AppColor.ink.withAlpha(18), width: 1.w),
         boxShadow: [
           BoxShadow(
             color: AppColor.black.withAlpha(45),
-            blurRadius: 25,
-            offset: const Offset(0, 8),
+            blurRadius: 25.r,
+            offset: Offset(0, 8.h),
           ),
         ],
       ),
@@ -93,28 +94,27 @@ class _FloatingBottomNav extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.easeOutCubic,
-                margin: const EdgeInsets.symmetric(horizontal: 3),
+                margin: EdgeInsets.symmetric(horizontal: 3.w),
                 decoration: BoxDecoration(
-                  color: isSelected ? selectedColor : AppColor.transparent,
-                  borderRadius: BorderRadius.circular(30),
+                  color: isSelected ? selectedColor : null,
+                  borderRadius: BorderRadius.circular(30.r),
                 ),
-                child: Row(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
                       icons[index],
-                      size: 22,
+                      size: 22.sp,
                       color: isSelected
                           ? AppColor.ink
-                          : AppColor.ink.withAlpha(153),
+                          : AppColor.muted,
                     ),
-
                     AnimatedSize(
                       duration: const Duration(milliseconds: 250),
                       curve: Curves.easeInOut,
                       child: isSelected
                           ? Padding(
-                              padding: const EdgeInsets.only(left: 7),
+                              padding: EdgeInsets.only(left: 7.w),
                               child: Text(
                                 labels[index],
                                 style: AppStyle.label.copyWith(

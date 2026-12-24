@@ -1,8 +1,10 @@
 import 'package:get/get.dart';
+import 'package:kliply/bindings/feedback_binding.dart';
 import 'package:kliply/bindings/home_binding.dart';
 import 'package:kliply/bindings/onboarding_binding.dart';
 import 'package:kliply/bindings/splash_binding.dart';
 import 'package:kliply/home_screen.dart';
+import 'package:kliply/ui/screens/feedback_screen.dart';
 import 'package:kliply/ui/screens/splash_screen.dart';
 import 'package:kliply/ui/screens/onboarding_screen.dart';
 
@@ -26,6 +28,12 @@ class AppPages {
       name: AppRoutes.home,
       page: () => const HomeScreen(),
       binding: HomeBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.feedback,
+      page: () => const FeedbackScreen(),
+      binding: FeedbackBinding(),
     ),
   ];
 }

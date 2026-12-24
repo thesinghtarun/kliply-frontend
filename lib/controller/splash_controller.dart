@@ -1,7 +1,8 @@
-import 'dart:async';
-import 'package:kliply/routes/app_routes.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:kliply/routes/app_routes.dart';
+import 'package:kliply/services/api/auth_api_service.dart';
+import 'package:kliply/services/shared_pref_service.dart';
 
 class SplashController extends GetxController
     with GetTickerProviderStateMixin {
@@ -19,8 +20,6 @@ class SplashController extends GetxController
   late Animation<Offset> subtitleSlide;
 
   late Animation<double> loadingAnimation;
-
-  Timer? navigationTimer;
 
   @override
   void onInit() {
@@ -92,14 +91,21 @@ class SplashController extends GetxController
     });
   }
 
-  void startLoading() {
+  Future<void> startLoading() async {
     loadingController.repeat();
 
-    navigationTimer = Timer(
-      const Duration(seconds: 2),
-      () {
-        Get.offNamed(AppRoutes.onboarding);
-      },
+    if (Get.isRegistered<AuthApiService>()) {
+      await AuthApiService.to.guestLogin();
+    }
+
+    if (isClosed) return;
+
+    final isOnboardingDone = Get.isRegistered<SharedPrefService>()
+        ? Get.find<SharedPrefService>().getBool(PrefKeys.isOnboardingDone)
+        : false;
+
+    Get.offNamed(
+      isOnboardingDone ? AppRoutes.home : AppRoutes.onboarding,
     );
   }
 
@@ -111,7 +117,6 @@ class SplashController extends GetxController
 
   @override
   void onClose() {
-    navigationTimer?.cancel();
     introController.dispose();
     loadingController.dispose();
     super.onClose();

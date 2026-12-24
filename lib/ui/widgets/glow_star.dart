@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kliply/static/app_color.dart';
+import 'package:kliply/const/app_color.dart';
 
 /// A glossy, 4-pointed rounded sparkle star drawn with [CustomPaint].
 class GlowStar extends StatelessWidget {

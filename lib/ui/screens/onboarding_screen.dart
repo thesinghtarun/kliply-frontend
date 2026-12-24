@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:kliply/const/app_color.dart';
+import 'package:kliply/const/app_style.dart';
 import 'package:kliply/controller/onboarding_controller.dart';
-import 'package:kliply/static/app_color.dart';
-import 'package:kliply/static/app_style.dart';
 import 'package:kliply/ui/widgets/glow_circle.dart';
 import 'package:kliply/ui/widgets/glow_star.dart';
 
@@ -43,7 +44,7 @@ class OnboardingScreen extends StatelessWidget {
       backgroundColor: AppColor.lightBackground,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(horizontal: AppStyle.space24),
           child: Column(
             children: [
               Expanded(
@@ -75,16 +76,16 @@ class OnboardingScreen extends StatelessWidget {
                           child: Container(
                             key: imageKey,
                             width: double.infinity,
-                            height: 300,
+                            height: 300.h,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(23),
+                              borderRadius: BorderRadius.circular(23.r),
                               gradient: const RadialGradient(
                                 colors: [AppColor.purple, AppColor.black],
                                 radius: 0.85,
                               ),
                             ),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(23),
+                              borderRadius: BorderRadius.circular(23.r),
                               child: _OnboardingStarOverlay(
                                 pageIndex: index,
                                 child: Image.asset(
@@ -96,7 +97,7 @@ class OnboardingScreen extends StatelessWidget {
                           ),
                         ),
 
-                        const SizedBox(height: 24),
+                        SizedBox(height: AppStyle.space24),
 
                         // Title & Subtitle
                         AnimatedSwitcher(
@@ -124,7 +125,7 @@ class OnboardingScreen extends StatelessWidget {
                                   color: AppColor.lightText,
                                 ),
                               ),
-                              const SizedBox(height: AppStyle.space12),
+                              SizedBox(height: AppStyle.space12),
                               Text(
                                 controller.onboardingSubTitle[index],
                                 textAlign: TextAlign.center,
@@ -144,7 +145,7 @@ class OnboardingScreen extends StatelessWidget {
               ),
               // Bottom navigation
               Padding(
-                padding: const EdgeInsets.only(bottom: 24),
+                padding: EdgeInsets.only(bottom: 24.h),
                 child: Row(
                   children: [
                     // Onboarding dots
@@ -162,11 +163,11 @@ class OnboardingScreen extends StatelessWidget {
                               child: AnimatedContainer(
                                 duration: const Duration(milliseconds: 350),
                                 curve: Curves.easeInOut,
-                                margin: const EdgeInsets.only(right: 8),
-                                height: 8,
-                                width: selected ? 26 : 8,
+                                margin: EdgeInsets.only(right: 8.w),
+                                height: 8.h,
+                                width: selected ? 26.w : 8.w,
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
+                                  borderRadius: BorderRadius.circular(20.r),
                                   color: selected
                                       ? AppColor.purple
                                       : AppColor.dotInactive,
@@ -184,18 +185,18 @@ class OnboardingScreen extends StatelessWidget {
                         onTap: controller.nextPage,
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 300),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 28,
-                            vertical: 15,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 28.w,
+                            vertical: 15.h,
                           ),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(16.r),
                             gradient: AppColor.aiGradient,
                             boxShadow: [
                               BoxShadow(
                                 color: AppColor.purple.withAlpha(55),
-                                blurRadius: 16,
-                                offset: const Offset(0, 6),
+                                blurRadius: 16.r,
+                                offset: Offset(0, 6.h),
                               ),
                             ],
                           ),
@@ -205,14 +206,15 @@ class OnboardingScreen extends StatelessWidget {
                               Text(
                                 controller.isLastPage ? 'Get Started' : 'Next',
                                 style: AppStyle.button.copyWith(
-                                  fontSize: 14,
+                                  fontSize: 14.sp,
+                                  color: AppColor.ink,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              const SizedBox(width: 10),
-                              const Icon(
+                              SizedBox(width: 10.w),
+                              Icon(
                                 Icons.arrow_forward_rounded,
-                                size: 18,
+                                size: 18.sp,
                                 color: AppColor.ink,
                               ),
                             ],
@@ -252,10 +254,7 @@ class _DecorItem {
 }
 
 class _OnboardingStarOverlay extends StatefulWidget {
-  const _OnboardingStarOverlay({
-    required this.pageIndex,
-    required this.child,
-  });
+  const _OnboardingStarOverlay({required this.pageIndex, required this.child});
 
   final int pageIndex;
   final Widget child;
@@ -287,124 +286,124 @@ class _OnboardingStarOverlayState extends State<_OnboardingStarOverlay>
     switch (index) {
       case 0:
         return [
-          const _DecorItem(
-            top: 22,
-            left: 22,
+          _DecorItem(
+            top: 22.h,
+            left: 22.w,
             start: 0.0,
             end: 0.55,
-            widget: GlowStar(size: 46, rotation: -0.15),
+            widget: GlowStar(size: 46.w, rotation: -0.15),
           ),
-          const _DecorItem(
-            top: 32,
-            right: 26,
+          _DecorItem(
+            top: 32.h,
+            right: 26.w,
             start: 0.15,
             end: 0.68,
-            widget: GlowCircle(size: 24),
+            widget: GlowCircle(size: 24.w),
           ),
-          const _DecorItem(
-            top: 72,
-            right: 52,
+          _DecorItem(
+            top: 72.h,
+            right: 52.w,
             start: 0.25,
             end: 0.78,
-            widget: GlowStar(size: 22, rotation: 0.2),
+            widget: GlowStar(size: 22.w, rotation: 0.2),
           ),
-          const _DecorItem(
-            bottom: 34,
-            left: 28,
+          _DecorItem(
+            bottom: 34.h,
+            left: 28.w,
             start: 0.30,
             end: 0.85,
             widget: GlowCircle(
-              size: 18,
+              size: 18.w,
               baseColor: AppColor.accent,
               deepColor: AppColor.deepPurple,
             ),
           ),
-          const _DecorItem(
-            bottom: 24,
-            right: 24,
+          _DecorItem(
+            bottom: 24.h,
+            right: 24.w,
             start: 0.40,
             end: 1.0,
-            widget: GlowStar(size: 36, rotation: 0.18),
+            widget: GlowStar(size: 36.w, rotation: 0.18),
           ),
         ];
       case 1:
         return [
-          const _DecorItem(
-            top: 20,
-            right: 24,
+          _DecorItem(
+            top: 20.h,
+            right: 24.w,
             start: 0.0,
             end: 0.55,
-            widget: GlowStar(size: 48, rotation: 0.14),
+            widget: GlowStar(size: 48.w, rotation: 0.14),
           ),
-          const _DecorItem(
-            top: 36,
-            left: 28,
+          _DecorItem(
+            top: 36.h,
+            left: 28.w,
             start: 0.14,
             end: 0.68,
-            widget: GlowCircle(size: 26),
+            widget: GlowCircle(size: 26.w),
           ),
-          const _DecorItem(
-            top: 84,
-            left: 20,
+          _DecorItem(
+            top: 84.h,
+            left: 20.w,
             start: 0.26,
             end: 0.78,
-            widget: GlowStar(size: 20, rotation: -0.22),
+            widget: GlowStar(size: 20.w, rotation: -0.22),
           ),
-          const _DecorItem(
-            bottom: 26,
-            left: 26,
+          _DecorItem(
+            bottom: 26.h,
+            left: 26.w,
             start: 0.34,
             end: 0.88,
-            widget: GlowStar(size: 34, rotation: -0.12),
+            widget: GlowStar(size: 34.w, rotation: -0.12),
           ),
-          const _DecorItem(
-            bottom: 42,
-            right: 30,
+          _DecorItem(
+            bottom: 42.h,
+            right: 30.w,
             start: 0.42,
             end: 1.0,
-            widget: GlowCircle(size: 20),
+            widget: GlowCircle(size: 20.w),
           ),
         ];
       default:
         return [
-          const _DecorItem(
-            bottom: 22,
-            right: 22,
+          _DecorItem(
+            bottom: 22.h,
+            right: 22.w,
             start: 0.0,
             end: 0.55,
-            widget: GlowStar(size: 50, rotation: math.pi / 14),
+            widget: GlowStar(size: 50.w, rotation: math.pi / 14),
           ),
-          const _DecorItem(
-            top: 24,
-            left: 24,
+          _DecorItem(
+            top: 24.h,
+            left: 24.w,
             start: 0.14,
             end: 0.66,
-            widget: GlowStar(size: 34, rotation: -0.16),
+            widget: GlowStar(size: 34.w, rotation: -0.16),
           ),
-          const _DecorItem(
-            top: 26,
-            right: 30,
+          _DecorItem(
+            top: 26.h,
+            right: 30.w,
             start: 0.24,
             end: 0.78,
-            widget: GlowCircle(size: 26),
+            widget: GlowCircle(size: 26.w),
           ),
-          const _DecorItem(
-            bottom: 70,
-            left: 22,
+          _DecorItem(
+            bottom: 70.h,
+            left: 22.w,
             start: 0.34,
             end: 0.88,
             widget: GlowCircle(
-              size: 16,
+              size: 16.w,
               baseColor: AppColor.accent,
               deepColor: AppColor.deepPurple,
             ),
           ),
-          const _DecorItem(
-            bottom: 24,
-            left: 44,
+          _DecorItem(
+            bottom: 24.h,
+            left: 44.w,
             start: 0.42,
             end: 1.0,
-            widget: GlowStar(size: 22, rotation: 0.25),
+            widget: GlowStar(size: 22.w, rotation: 0.25),
           ),
         ];
     }
@@ -438,11 +437,7 @@ class _OnboardingStarOverlayState extends State<_OnboardingStarOverlay>
 
                 final opacity = CurvedAnimation(
                   parent: _controller,
-                  curve: Interval(
-                    item.start,
-                    item.end,
-                    curve: Curves.easeOut,
-                  ),
+                  curve: Interval(item.start, item.end, curve: Curves.easeOut),
                 ).value;
 
                 return Opacity(

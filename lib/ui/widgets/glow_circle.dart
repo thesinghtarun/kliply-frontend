@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kliply/static/app_color.dart';
+import 'package:kliply/const/app_color.dart';
 
 /// A glossy, 3D-shaded sphere/circle drawn with [CustomPaint].
 class GlowCircle extends StatelessWidget {
